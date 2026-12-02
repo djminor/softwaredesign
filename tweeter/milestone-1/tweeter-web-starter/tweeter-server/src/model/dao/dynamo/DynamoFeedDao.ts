@@ -129,3 +129,5 @@ export class DynamoFeedDao implements FeedDao {
     return new DataPage<StatusRecord>(items, hasMorePages);
   }
 }
+
+// REFACTOR
