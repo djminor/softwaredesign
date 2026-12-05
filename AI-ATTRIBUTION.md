@@ -273,3 +273,9 @@
 - Tool: Antigravity
 - Task: Add @aws-sdk/client-sqs to tweeter-server and configure layer/nodejs/package.json with all server runtime dependencies for Milestone 4B.
 - Review: Everything builds cleanly and looks good to me
+
+
+## 2026-12-05: tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/dao/QueueDao.ts (new file), tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/dao/sqs/SqsQueueDao.ts (new file), tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/dao/DaoFactory.ts, tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/dao/dynamo/DynamoDaoFactory.ts, tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/dao/index.ts
+- Tool: Antigravity
+- Task: Define QueueDao interface and SqsQueueDao implementation with singleton SQSClient and batch retry logic, and wire getQueueDao() into DaoFactory and DynamoDaoFactory.
+- Review: Still builds cleanly
