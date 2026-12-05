@@ -267,3 +267,9 @@
 - Tool: Antigravity
 - Task: Reset isLoading to false in a finally block inside UserAuthPresenter.doLoginOrRegister so failed login/register attempts do not leave the submit button stuck in a loading spinner on subsequent edits.
 - Review: Fix worked!
+
+
+## 2026-12-04: tweeter/milestone-1/tweeter-web-starter/tweeter-server/package.json, tweeter/milestone-1/tweeter-web-starter/tweeter-server/layer/nodejs/package.json (new file)
+- Tool: Antigravity
+- Task: Add @aws-sdk/client-sqs to tweeter-server and configure layer/nodejs/package.json with all server runtime dependencies for Milestone 4B.
+- Review: Everything builds cleanly and looks good to me
