@@ -131,4 +131,13 @@ export class StatusService implements Service {
       hasMorePages = page.hasMorePages;
     }
   }
+
+  public async processFeedUpdateJob(job: FeedUpdateJob): Promise<void> {
+    if (!job.followerAliases || job.followerAliases.length === 0) {
+      return;
+    }
+
+    const feedDao = this.daoFactory.getFeedDao();
+    await feedDao.batchPutFeedItems(job.followerAliases, job.statusRecord);
+  }
 }
