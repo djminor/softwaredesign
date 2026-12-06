@@ -291,3 +291,9 @@
 - Tool: Antigravity
 - Task: Decouple StatusService.postStatus from synchronous feed fan-out by enqueuing the posted StatusRecord onto PostQueue via QueueDao.
 - Review: Decoupled feed fan-out and everything still builds cleanly
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/service/StatusService.ts, tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/lambda/status/FollowFetcherLambda.ts (new file)
+- Tool: Antigravity
+- Task: Implement FollowFetcherLambda and StatusService.enqueueFeedUpdateJobs to paginate followers and batch-enqueue 25-follower feed update jobs onto JobQueue.
+- Review: Added FollowFetcherLambda file but still needs to deploy with SAM

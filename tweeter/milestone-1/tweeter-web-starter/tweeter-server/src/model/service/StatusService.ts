@@ -1,7 +1,7 @@
 // AI-assisted: see AI-ATTRIBUTION.md
 import { StatusDto } from "tweeter-shared";
 import { Service } from "./Service";
-import { DaoFactory, DynamoDaoFactory, StatusRecord } from "../dao";
+import { DaoFactory, DynamoDaoFactory, FeedUpdateJob, StatusRecord } from "../dao";
 import { AuthorizationService } from "./AuthorizationService";
 
 export class StatusService implements Service {
@@ -95,5 +95,40 @@ export class StatusService implements Service {
 
     // 2. Enqueue async feed fan-out onto PostQueue (< 1s author latency)
     await queueDao.sendPostMessage(statusRecord);
+  }
+
+  public async enqueueFeedUpdateJobs(statusRecord: StatusRecord): Promise<void> {
+    const followDao = this.daoFactory.getFollowDao();
+    const queueDao = this.daoFactory.getQueueDao();
+
+    const PAGE_SIZE = 250;
+    const JOB_BATCH_SIZE = 25;
+    let lastFollowerHandle: string | undefined = undefined;
+    let hasMorePages = true;
+
+    while (hasMorePages) {
+      const page = await followDao.getPageOfFollowers(
+        statusRecord.sender_alias,
+        PAGE_SIZE,
+        lastFollowerHandle
+      );
+
+      if (page.values.length > 0) {
+        const followerAliases = page.values.map((f) => f.follower_handle);
+        const jobs: FeedUpdateJob[] = [];
+
+        for (let i = 0; i < followerAliases.length; i += JOB_BATCH_SIZE) {
+          jobs.push({
+            followerAliases: followerAliases.slice(i, i + JOB_BATCH_SIZE),
+            statusRecord,
+          });
+        }
+
+        await queueDao.sendFeedUpdateJobs(jobs);
+        lastFollowerHandle = followerAliases[followerAliases.length - 1];
+      }
+
+      hasMorePages = page.hasMorePages;
+    }
   }
 }
