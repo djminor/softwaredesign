@@ -81,8 +81,7 @@ export class StatusService implements Service {
     await this.authService.validateToken(token);
 
     const storyDao = this.daoFactory.getStoryDao();
-    const followDao = this.daoFactory.getFollowDao();
-    const feedDao = this.daoFactory.getFeedDao();
+    const queueDao = this.daoFactory.getQueueDao();
 
     const statusRecord: StatusRecord = {
       sender_alias: newStatus.user.alias,
@@ -94,13 +93,7 @@ export class StatusService implements Service {
     // 1. Post to author's story
     await storyDao.putStoryItem(statusRecord);
 
-    // 2. Fan-out to all followers' feeds
-    const followerHandles = await followDao.getAllFollowerHandles(
-      newStatus.user.alias
-    );
-
-    if (followerHandles.length > 0) {
-      await feedDao.batchPutFeedItems(followerHandles, statusRecord);
-    }
+    // 2. Enqueue async feed fan-out onto PostQueue (< 1s author latency)
+    await queueDao.sendPostMessage(statusRecord);
   }
 }

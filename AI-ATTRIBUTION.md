@@ -285,3 +285,9 @@
 - Tool: Antigravity
 - Task: Define PostQueue, JobQueue, followFetcherFunction, and feedUpdateFunction with SQS triggers, bounded concurrency, and queue URL environment variables in template.yaml.
 - Review: I still need to create these myself
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-server/src/model/service/StatusService.ts
+- Tool: Antigravity
+- Task: Decouple StatusService.postStatus from synchronous feed fan-out by enqueuing the posted StatusRecord onto PostQueue via QueueDao.
+- Review: Decoupled feed fan-out and everything still builds cleanly
