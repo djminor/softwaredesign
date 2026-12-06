@@ -279,3 +279,9 @@
 - Tool: Antigravity
 - Task: Define QueueDao interface and SqsQueueDao implementation with singleton SQSClient and batch retry logic, and wire getQueueDao() into DaoFactory and DynamoDaoFactory.
 - Review: Still builds cleanly
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-server/template.yaml
+- Tool: Antigravity
+- Task: Define PostQueue, JobQueue, followFetcherFunction, and feedUpdateFunction with SQS triggers, bounded concurrency, and queue URL environment variables in template.yaml.
+- Review: I still need to create these myself

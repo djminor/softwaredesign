@@ -13,6 +13,10 @@ Globals:
       - !Ref tweeterLayer
     Timeout: 30
     MemorySize: 128
+    Environment:
+      Variables:
+        POST_QUEUE_URL: !Ref PostQueue
+        JOB_QUEUE_URL: !Ref JobQueue
 
 #
 # Reusable blocks of configuration. These are referenced throughout the template to avoid duplication.
@@ -313,10 +317,17 @@ Resources:
   #
   # SQS Queues (Milestone 4B):
   #
-  # MyQueue:
-  #   Type: AWS::SQS::Queue
-  #   Properties:
-  #     QueueName: MyQueue
+  PostQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: TweeterPostQueue
+      VisibilityTimeout: 180
+
+  JobQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: TweeterJobQueue
+      VisibilityTimeout: 180
 
   #
   # Lambda Layer (reused by all Lambda functions)
@@ -533,18 +544,37 @@ Resources:
   #
   # SQS Queue Lambda Functions (Milestone 4B):
   #
-  # MyQueueFunction:
-  #   Type: AWS::Serverless::Function
-  #   Properties:
-  #     FunctionName: MyQueueFunction
-  #     Handler: <PATH TO LAMBDA HANDLER>
-  #     Policies: *commonPolicies
-  #     Events:
-  #       SQSTrigger:
-  #         Type: SQS
-  #         Properties:
-  #           Queue: !GetAtt MyQueue.Arn
-  #           Enabled: true
+  followFetcherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: followFetcherFunction
+      Handler: lambda/status/FollowFetcherLambda.handler
+      Timeout: 60
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt PostQueue.Arn
+            BatchSize: 1
+            Enabled: true
+
+  feedUpdateFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: feedUpdateFunction
+      Handler: lambda/status/FeedUpdateLambda.handler
+      Timeout: 60
+      Policies: *commonPolicies
+      Events:
+        SQSTrigger:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt JobQueue.Arn
+            BatchSize: 10
+            ScalingConfig:
+              MaximumConcurrency: 5
+            Enabled: true
 
   #
   # DynamoDB Tables (Milestone 4A):
