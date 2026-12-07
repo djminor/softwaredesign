@@ -303,3 +303,15 @@
 - Tool: Antigravity
 - Task: Implement FeedUpdateLambda and StatusService.processFeedUpdateJob to consume JobQueue records and batch-write feed items to DynamoDB via FeedDao.
 - Review: Same as previous, still needs to deploy with SAM
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-web/test/presenter/PostStatusPresenterIntegration.test.ts (new file)
+- Tool: Antigravity
+- Task: Add Jest + ts-mockito integration test verifying login, PostStatusPresenter.submitPost, "Status posted!" toast display, and story persistence on the live server.
+- Review: Agent added test file but a different test is broken now
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-web/test/service/StatusService.test.ts
+- Tool: Antigravity
+- Task: Add brief polling retry in StatusService.test.ts loadMoreFeedItems test to tolerate async SQS worker cold starts.
+- Review: Agent fixed this test

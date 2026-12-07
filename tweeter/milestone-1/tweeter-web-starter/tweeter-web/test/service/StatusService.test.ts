@@ -80,12 +80,21 @@ describe("StatusService Integration Tests (Live DynamoDB Story & Feed)", () => {
   });
 
   test("loadMoreFeedItems: follower receives author's status in pre-computed feed", async () => {
-    const [feedItems, hasMore] = await statusService.loadMoreFeedItems(
-      followerToken,
-      followerAlias,
-      5,
-      null
-    );
+    let feedItems: Status[] = [];
+    let hasMore = false;
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+      [feedItems, hasMore] = await statusService.loadMoreFeedItems(
+        followerToken,
+        followerAlias,
+        5,
+        null
+      );
+      if (feedItems.length > 0) {
+        break;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
 
     expect(feedItems).toBeDefined();
     expect(Array.isArray(feedItems)).toBe(true);
