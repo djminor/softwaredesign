@@ -315,3 +315,15 @@
 - Tool: Antigravity
 - Task: Add brief polling retry in StatusService.test.ts loadMoreFeedItems test to tolerate async SQS worker cold starts.
 - Review: Agent fixed this test
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-server/scripts/seed10k.js (new file)
+- Tool: Antigravity
+- Task: Create 10,000-user and 10,000-follower DynamoDB batch-write seeding script for Milestone 4B performance testing.
+- Review: Yet to see if this works
+
+
+## 2026-12-06: tweeter/milestone-1/tweeter-web-starter/tweeter-web/src/presenter/FollowerPresenter.ts
+- Tool: Antigravity
+- Task: Fix FollowerPresenter.getMoreItems to call loadMoreFollowers instead of loadMoreFollowees.
+- Review: Seed worked, this bugfix worked too
